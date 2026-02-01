@@ -1,0 +1,223 @@
+/* Author: Balseit Yeldana
+ * Role: Modal and form styles for event creation interface
+ * Component: AddEventModal.tsx 
+ * 
+ * This file contains styles specific to the modal-based event creation forms
+ * including the main modal overlay, tabbed interface, and form elements.
+ */
+
+
+.modal-overlay {
+  position: fixed;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1007;
+}
+
+.modal-box {
+  background: #fff;
+  width: 500px;
+  max-width: 90%;
+  max-height: 90vh;
+  padding: 25px;
+  border-radius: 12px;
+  position: relative;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.close-btn:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.modal-box h2 {
+  margin: 0 0 20px 0;
+  color: #333;
+  padding-right: 40px;
+  font-size: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 5px;
+  margin: 20px 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.tabs button {
+  padding: 10px 16px;
+  border: none;
+  background: #f5f5f5;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 80px;
+}
+
+.tabs button.active {
+  background: #d33;
+  color: white;
+}
+
+.tabs button:hover:not(.active) {
+  background: #e0e0e0;
+}
+
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 20px 0;
+  min-height: 300px;
+}
+
+.tab-content label {
+  font-weight: bold;
+  color: #555;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.tab-content label:after {
+  content: attr(data-required);
+  color: #d33;
+  margin-left: 4px;
+}
+
+.tab-content input,
+.tab-content textarea,
+.tab-content select {
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tab-content input:focus,
+.tab-content textarea:focus,
+.tab-content select:focus {
+  outline: none;
+  border-color: #d33;
+}
+
+.tab-content textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.tab-content input[type="date"] {
+  padding: 11px 12px;
+}
+
+.tab-content input[type="file"] {
+  padding: 8px;
+  border: 2px dashed #ddd;
+  background: #f9f9f9;
+}
+
+.tab-content input[type="file"]:focus {
+  border-color: #d33;
+  background: #fff;
+}
+
+.image-preview {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.image-preview img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+  border: 2px solid #eee;
+}
+
+.save-btn {
+  margin-top: 20px;
+  padding: 12px;
+  background: #d33;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.save-btn:hover {
+  background: #b32424;
+}
+
+.tab-content input:required,
+.tab-content textarea:required {
+  border-left: 4px solid #ffd700;
+}
+
+.tab-content input:required:valid,
+.tab-content textarea:required:valid {
+  border-left: 4px solid #4CAF50;
+}
+
+@media (max-width: 768px) {
+  .modal-box {
+    padding: 20px;
+    margin: 20px;
+    width: 95%;
+  }
+
+  .tabs {
+    flex-direction: column;
+  }
+
+  .tabs button {
+    min-width: auto;
+    text-align: center;
+  }
+
+  .modal-box h2 {
+    font-size: 20px;
+  }
+
+  .tab-content {
+    min-height: 250px;
+  }
+
+  .tab-content input,
+  .tab-content textarea {
+    font-size: 16px; 
+  }
+}
